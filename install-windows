@@ -66,6 +66,9 @@ nu-install link [
   { target: ($env.HOME | path join .dotfiles nushell), link: ($env.HOME | path join .config nushell) }
   { target: ($env.HOME | path join .dotfiles config), link: $env.HOME  }
   { target: ($env.HOME | path join .dotfiles config-windows), link: $env.HOME  }
+  { target: ($env.HOME | path join .dotfiles agents instructions.md), link: ($env.HOME | path join .claude CLAUDE.md) }
+  { target: ($env.HOME | path join .dotfiles agents instructions.md), link: ($env.HOME | path join .codex AGENTS.md) }
+  { target: ($env.HOME | path join .dotfiles agents instructions.md), link: ($env.HOME | path join .gemini GEMINI.md) }
 ]
 
 # Remove scoop application that may have been installed before.

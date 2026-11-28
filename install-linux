@@ -21,6 +21,9 @@ nu-install link [
   { target: "nushell", link: $"($env.HOME)/.config/nushell" }
   { target: "config", link: $"($env.HOME)" }
   { target: "config-linux", link: $"($env.HOME)" }
+  { target: "agents/instructions.md", link: $"($env.HOME)/.claude/CLAUDE.md" }
+  { target: "agents/instructions.md", link: $"($env.HOME)/.codex/AGENTS.md" }
+  { target: "agents/instructions.md", link: $"($env.HOME)/.gemini/GEMINI.md" }
 ]
 
 setup codex
