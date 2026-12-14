@@ -55,6 +55,11 @@
 - **Prefer evidence over recall:** Before stating a fact about a tool, setting,
   mechanism, price, or system state, verify it when a check is feasible and
   cheap (read the file, run the command, check docs, or inspect logs).
+- **Go beyond the diff** when asked to review code. Ensure you and any delegated
+  reviewers have access to the full working tree at the revision under review,
+  relevant history, and working test tools. Inspect surrounding code and
+  independently verify assumptions with focused tests or temporary
+  reproductions as needed.
 - **Cite sources** for consequential, uncertain, or non-obvious factual claims.
   Group related claims under a common source where practical. Clearly
   distinguish verified facts from inference.
