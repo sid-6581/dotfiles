@@ -1,0 +1,11 @@
+{
+  "chatWidth": "wide",
+  "appearanceContrast": 155,
+  "browserSearchEngine": "google",
+  "persistComposerContextStrip": true,
+  "threadPopoutWindowsEnabled": true,
+  "mathRenderingEnabled": true,
+  "boringSidebarEnabled": true,
+  "boringSidebarMultilineRows": true,
+  "sidebarWorkingShelfEnabled": false
+}

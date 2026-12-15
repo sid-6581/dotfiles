@@ -27,6 +27,7 @@ nu-install link [
 ]
 
 setup codex
+setup t3
 
 nu-install git [
   { repo: "https://github.com/sid-6581/NeovimConfig", dir: $"($env.HOME)/.config/nvim" }

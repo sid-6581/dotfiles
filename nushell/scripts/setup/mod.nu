@@ -5,5 +5,6 @@ export use kde.nu
 export use keyd.nu
 export use op.nu
 export use systemctl.nu
+export use t3.nu
 export use update.nu
 export use vivaldi.nu

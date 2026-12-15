@@ -11,6 +11,25 @@ cd ~/.dotfiles
 ./install
 ```
 
+# Agent settings
+
+`install-linux` applies the Codex and T3 Code settings. To reapply just those
+settings from this checkout, run the following in Nushell.
+
+```nu
+use ~/.dotfiles/nushell/scripts/setup
+setup codex
+setup t3
+```
+
+`setup t3` merges the [workflow and model settings](nushell/scripts/setup/files/t3/settings.json)
+and [desktop preferences](nushell/scripts/setup/files/t3/client-settings.json)
+into `~/.t3/userdata` or `$T3CODE_HOME/userdata`. Edit the two files in this
+repo to choose what to sync. Shared lists replace local lists. Other keys,
+including project overrides, device access and worktree cleanup, stay local.
+Each changed file gets a `.bak` copy of its previous contents. Reopen T3 Code
+to pick up desktop preferences if it was running during setup.
+
 # ChatGPT Community
 
 Run `setup codex install` in Nushell to clone or update
