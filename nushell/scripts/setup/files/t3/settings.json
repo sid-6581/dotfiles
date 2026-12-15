@@ -33,7 +33,10 @@
     },
     "claudeAgent": {
       "driver": "claudeAgent",
-      "usageAccess": "allowed"
+      "usageAccess": "allowed",
+      "config": {
+        "launchArgs": "--chrome"
+      }
     },
     "antigravity": {
       "driver": "antigravity",
