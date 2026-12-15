@@ -30,6 +30,21 @@ including project overrides, device access and worktree cleanup, stay local.
 Each changed file gets a `.bak` copy of its previous contents. Reopen T3 Code
 to pick up desktop preferences if it was running during setup.
 
+## Wayland computer use
+
+In a native Linux Wayland session, `setup t3` also installs
+[`wayland-mcp` v0.6.0](https://github.com/alex-oleshkevich/wayland-mcp/releases/tag/v0.6.0)
+in `~/.local/bin` and enables [28 tools](nushell/scripts/setup/files/t3/wayland-mcp.json)
+in T3 Code. KDE and GNOME can prompt for desktop access through the portal.
+Setup preserves other MCP servers and any local environment variables for
+`wayland-mcp`. If you disabled the server in T3, it stays disabled.
+
+The [installer](nushell/scripts/setup/wayland-mcp.nu) verifies the archive and
+executable against pinned SHA-256 hashes for x86-64 and ARM64. It reuses a
+matching binary offline and stops if a different file occupies that path.
+WSL and non-Wayland sessions skip this step. If you installed from a text
+console, run `setup t3` again from your Wayland desktop.
+
 # ChatGPT Community
 
 Run `setup codex install` in Nushell to clone or update

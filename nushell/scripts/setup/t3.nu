@@ -1,6 +1,7 @@
 # Apply the shared T3 Code preferences while keeping machine-specific settings.
 export def main [] {
   use ../log.nu
+  use wayland-mcp.nu
   $env.LOG_CATEGORY = "setup t3"
 
   const defaults_dir = path self files/t3
@@ -8,18 +9,33 @@ export def main [] {
   let state_dir = $home | path join userdata | path expand
 
   # Read both files before updating either, so invalid JSON stops the setup.
-  let changes = [settings.json client-settings.json] | each {|name|
+  let files = [settings.json client-settings.json] | each {|name|
     let path = $state_dir | path join $name | path expand
     let exists = $path | path exists
     let config = if $exists { open --raw $path | from json --strict } else { {} }
-    let defaults = open ($defaults_dir | path join $name)
-    # Replace managed lists (favorites, hidden models and model options) as units.
-    let updated = $config | merge deep --strategy overwrite $defaults
+    { name: $name, path: $path, exists: $exists, config: $config }
+  }
 
-    if $updated == $config {
-      log info $"($path) is already up to date"
+  let transport = wayland-mcp
+  let changes = $files | each {|file|
+    let defaults = open ($defaults_dir | path join $file.name)
+    # Replace managed lists (favorites, hidden models and model options) as units.
+    let updated = $file.config | merge deep --strategy overwrite $defaults
+    let updated = if $file.name == "settings.json" and $transport != null {
+      # Keep local environment variables and an explicit opt-out.
+      let server = $file.config.mcpServers?.wayland-mcp?
+      $updated | upsert mcpServers.wayland-mcp {
+        enabled: ($server.enabled? | default true)
+        transport: ($transport | upsert env ($server.transport?.env? | default []))
+      }
     } else {
-      { path: $path, exists: $exists, contents: ($updated | to json --indent 2) }
+      $updated
+    }
+
+    if $updated == $file.config {
+      log info $"($file.path) is already up to date"
+    } else {
+      { path: $file.path, exists: $file.exists, contents: ($updated | to json --indent 2) }
     }
   }
 
