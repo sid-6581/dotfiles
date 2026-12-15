@@ -27,7 +27,6 @@ nu-install link [
 ]
 
 setup codex
-setup t3
 
 nu-install git [
   { repo: "https://github.com/sid-6581/NeovimConfig", dir: $"($env.HOME)/.config/nvim" }
@@ -134,6 +133,12 @@ nu-install cargo [
   cargo-update
 ]
 
+let wayland_arch = match $nu.os-info.arch {
+  x86_64 => "amd64"
+  aarch64 => "arm64"
+  _ => $nu.os-info.arch
+}
+
 nu-install gh [
   { check: "ast-grep", repo: "ast-grep/ast-grep", pattern: "*x86_64-unknown-linux-gnu.zip" } # ast-grep - Code structural search tool
   { check: "rg", repo: "BurntSushi/ripgrep", pattern: "*x86_64-unknown-linux-musl.tar.gz" } # ripgrep - grep replacement
@@ -153,8 +158,10 @@ nu-install gh [
   { check: "fd", repo: "sharkdp/fd", pattern: "*x86_64-unknown-linux-gnu.tar.gz" } # fd - find replacement
   { check: "starship", repo: "starship/starship", pattern: "*x86_64-unknown-linux-gnu.tar.gz" } # starship - Shell prompt
   { check: "carapace", repo: "carapace-sh/carapace-bin", pattern: "*linux_amd64.tar.gz" } # carapace - Command line completions
+  { check: "wayland-mcp", repo: "alex-oleshkevich/wayland-mcp", pattern: $"*-linux-($wayland_arch).tar.gz" } # wayland-mcp - Wayland desktop automation
 ]
 
+setup t3
 setup agent-tools
 
 (

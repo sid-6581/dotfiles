@@ -1,6 +1,6 @@
 {
   "type": "stdio",
-  "command": "~/.local/bin/wayland-mcp",
+  "command": "wayland-mcp",
   "args": [
     "--portal",
     "--tools",
