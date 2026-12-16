@@ -22,6 +22,10 @@ setup codex
 setup t3
 ```
 
+`setup t3` sets **Full access** as the default for new threads. Agents can
+run commands without asking for approval. Existing threads and project
+overrides keep their saved permissions.
+
 `setup t3` merges the [workflow and model settings](nushell/scripts/setup/files/t3/settings.json)
 and [desktop preferences](nushell/scripts/setup/files/t3/client-settings.json)
 into `~/.t3/userdata` or `$T3CODE_HOME/userdata`. Edit the two files in this

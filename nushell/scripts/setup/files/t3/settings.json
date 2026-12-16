@@ -17,7 +17,7 @@
       }
     ]
   },
-  "defaultRuntimeMode": "auto",
+  "defaultRuntimeMode": "full-access",
   "defaultThreadEnvMode": "worktree",
   "defaultAutoPull": true,
   "branchNamingMode": "semantic",
