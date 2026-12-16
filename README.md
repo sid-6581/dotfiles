@@ -52,8 +52,35 @@ with `nu-install gh` alongside the other GitHub tools. In a native Linux Wayland
 session, `setup t3` configures [28 tools](nushell/scripts/setup/files/t3/wayland-mcp.json).
 T3 passes `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` from the current session to
 the server so Codex can find the desktop. Local overrides take precedence.
-On KDE, approve the screen sharing prompt when you first use capture or input.
 If you installed from a text console, run `setup t3` from your Wayland desktop.
+
+On KDE Plasma 6.3 or later, `setup t3` reuses T3 Code’s existing
+`com.t3tools.T3Code.desktop` entry when the server is enabled. Its MCP
+command runs `systemd-run` inline via `sh -c` so concurrent servers have
+distinct scopes with the same app ID. If the entry is missing, setup runs
+`wayland-mcp` directly and skips pre-authorization. Open T3 Code and run
+`setup t3` again once the entry is available.
+
+**T3 Code and its Wayland MCP server share prompt-free screen capture and
+input control.** [KDE grants this permission](https://develop.kde.org/docs/administration/portal-permissions/)
+to the app ID, which other unsandboxed programs can also claim.
+
+When the server is disabled, setup skips the KDE steps and leaves existing
+permissions in place. To restore KDE's prompt for both and keep it on
+future runs, set an explicit `no` as your desktop user.
+
+```nu
+(
+  ^busctl --user call org.freedesktop.impl.portal.PermissionStore
+  /org/freedesktop/impl/portal/PermissionStore org.freedesktop.impl.portal.PermissionStore
+  SetPermission sbssas kde-authorized true remote-desktop com.t3tools.T3Code 1 no
+)
+```
+
+The installer uses the latest release if `wayland-mcp` is missing from `PATH`.
+On KDE, `setup t3` warns if it finds [v0.6.0](https://github.com/alex-oleshkevich/wayland-mcp/blob/v0.6.0/src/server.rs#L446-L464),
+which fails before reaching the capture portal. v0.5.2 works with the same
+permission. `setup t3` leaves the installed version unchanged.
 
 # ChatGPT Community
 
