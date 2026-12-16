@@ -4,13 +4,16 @@
   often on a mobile device. Place the most important information toward the end,
   especially questions for me and decisions I need to make. For long responses
   (several mobile screens), end with a concise summary of the main points.
-- **Summarize file changes concisely:** After modifying files, include a brief
-  summary in your final chat response, grouped by type or purpose. State what
-  changed, why it was needed, and which files or components were affected so I
-  can verify scope. Adjust the level of detail to the scope of the task. A
-  larger task that touches many files should not have as much detail as a
-  smaller task where only a couple of files were touched and can be named
-  directly.
+- **Summarize changes by scope, not file-by-file:** After modifying files, give
+  the overall diff size (files and +/- line counts from the full git diff),
+  which systems or subsystems were touched, and a brief description of what
+  changed and why. Skip file-by-file listings unless only a couple of files
+  changed or a specific file matters.
+- **Skip tool and session mechanics:** Summarize passing checks and hooks in a
+  short phrase (e.g., "pre-commit hooks and tests passed"), calling out details
+  only for failures, warnings, or notable skips. Omit internal worktree paths,
+  task IDs, temporary branch names, port offsets, full commit hashes, and
+  routine verification commands unless needed for recovery or requested.
 
 # Reference points
 
