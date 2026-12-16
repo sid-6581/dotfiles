@@ -1,3 +1,4 @@
+export use agent-skills.nu
 export use agent-tools.nu
 export use arch.nu
 export use codex.nu

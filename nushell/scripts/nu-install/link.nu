@@ -5,6 +5,7 @@ use state.nu
 # Creates a symbolic link to a file or all files in a directory, recursively.
 export def main [
   links: list<record<target: string, link: string>> # Links to create
+  --directory # Link each directory itself on Linux, leaving unrelated destinations alone.
 ] {
   $env.LOG_CATEGORY = "nu-install link"
 
@@ -16,6 +17,14 @@ export def main [
     if $target_type == null {
       log warning $"($target) does not exist"
       return
+    }
+
+    if $directory {
+      if $target_type != "dir" {
+        error make { msg: $"Expected a directory at ($target)" }
+      }
+      link --directory $target $link
+      continue
     }
 
     if ($target_type == "dir") and (not ($link | path exists)) {
@@ -55,27 +64,37 @@ export def clean [] {
   }
 
   for $link in ($links | transpose key value) {
-    if not ($link.key | path exists -n) {
-      log info $"Removing history for missing link at ($link.key)"
-      state history remove ["link" $link.key]
+    let current = try { (ls -alD $link.key).0.target }
+    if $current == null or $current != $link.value.target {
+      log info $"Forgetting missing or replaced link at ($link.key)"
+    } else if not ($link.key | path exists) {
+      log info $"Removing broken link at ($link.key) to ($current)"
+      rm -f $link.key
     } else {
-      let actual_target = (ls -al $link.key | where type == symlink).target?.0?
-      if $actual_target != null and not ($actual_target | path exists) {
-        log info $"Removing broken link at ($link.key) to ($actual_target)"
-        ^rm -rf $link.key
-        state history remove ["link" $link.key]
-      }
+      continue
     }
+    state history remove ["link" $link.key]
   }
 }
 
 def link [
-  target: string # Path to existing file
+  target: string # Path to existing file or directory
   link: string   # Path to new link
+  --directory
 ] {
   $env.LOG_CATEGORY = "nu-install link"
 
-  if (try { (ls -al $link).0.target }) != $target {
+  let current = try { (ls -alD $link).0.target }
+  if $directory and $current == $target { return }
+  if $current != $target {
+    # Only redirect directory links we previously installed.
+    if $directory and ($link | path exists --no-symlink) {
+      if $current == null or $current != (state history get [link $link target]) {
+        log warning $"Keeping existing path at ($link)"
+        return
+      }
+    }
+
     log info $"Creating link to ($target) at ($link)"
 
     let parent = $link | path dirname

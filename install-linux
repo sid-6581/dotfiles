@@ -26,6 +26,7 @@ nu-install link [
   { target: "agents/instructions.md", link: $"($env.HOME)/.gemini/GEMINI.md" }
 ]
 
+setup agent-skills agents/skills
 setup codex
 
 nu-install git [

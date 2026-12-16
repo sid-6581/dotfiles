@@ -38,6 +38,32 @@ For each MCP server below, `setup t3` resolves the executable on `PATH`,
 preserves local environment variables and keeps disabled servers disabled.
 It skips missing executables and leaves other servers alone.
 
+## Council review
+
+In T3 Code, select `$council-review` to have the other two model families
+review the current work. The [skill](agents/skills/council-review/SKILL.md)
+uses GPT-6.3 Astra (persistent), Claude Opus 5.5 (xhigh) and Gemini 4 Neon
+(xhigh), skipping the current model's family. Both reviewers can inspect
+the full checkout and run tests. The current model evaluates their findings
+and sends fixes back to both reviewers. After three rounds total, it reports
+any remaining issues without making further changes.
+
+Codex and Claude enforce manual invocation. [Antigravity](https://antigravity.google/docs/skills/)
+can discover skills automatically, so the skill also requires an explicit
+user request before starting any reviewers.
+
+`install-linux` links each skill directory in `agents/skills`
+into `~/.agents/skills`, `~/.claude/skills` and `~/.gemini/config/skills`.
+To install just the skills, run these commands in Nushell from the checkout
+you want the links to point to.
+
+```nu
+use nushell/scripts/setup
+setup agent-skills agents/skills
+```
+
+Then choose **Restart agent session** in T3 Code's [command palette](https://t3.codes/docs/composer).
+
 ## OpenCode Browse
 
 If `browse` is missing from `PATH`, `install-linux` installs [OpenCode Browse](https://github.com/anomalyco/browse)

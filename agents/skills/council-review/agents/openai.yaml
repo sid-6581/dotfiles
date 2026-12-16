@@ -1,0 +1,5 @@
+interface:
+  display_name: "Council Review"
+  short_description: "Review work with two other models in T3 Code"
+policy:
+  allow_implicit_invocation: false
