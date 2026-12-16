@@ -5,5 +5,17 @@
     "--portal",
     "--tools",
     "doctor,desktop_info,screenshot,get_app_state,read_text,find_text,wait_for_text,pixel,diff,move,click,drag,scroll,mouse_button,key,key_hold,type_text,release_all,wait,touch_tap,touch_swipe,touch_pinch,a11y_enable,a11y_tree,a11y_find,wait_screen,frame_probe,batch"
+  ],
+  "env": [
+    {
+      "name": "WAYLAND_DISPLAY",
+      "value": "${WAYLAND_DISPLAY}",
+      "sensitive": false
+    },
+    {
+      "name": "XDG_RUNTIME_DIR",
+      "value": "${XDG_RUNTIME_DIR}",
+      "sensitive": false
+    }
   ]
 }

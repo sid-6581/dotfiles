@@ -50,6 +50,9 @@ Run `browse status` to check the connection. Pairing stays local to the machine.
 `install-linux` installs [`wayland-mcp`](https://github.com/alex-oleshkevich/wayland-mcp)
 with `nu-install gh` alongside the other GitHub tools. In a native Linux Wayland
 session, `setup t3` configures [28 tools](nushell/scripts/setup/files/t3/wayland-mcp.json).
+T3 passes `WAYLAND_DISPLAY` and `XDG_RUNTIME_DIR` from the current session to
+the server so Codex can find the desktop. Local overrides take precedence.
+On KDE, approve the screen sharing prompt when you first use capture or input.
 If you installed from a text console, run `setup t3` from your Wayland desktop.
 
 # ChatGPT Community

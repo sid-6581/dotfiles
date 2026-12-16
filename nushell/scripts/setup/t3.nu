@@ -28,10 +28,13 @@ export def main [] {
         let command = which $transport.command | get -o 0.path
         if $command == null { continue }
 
-        # Keep local environment variables and an explicit opt-out.
+        # Only add shared variables that aren't already set locally.
         let key = [mcpServers $server] | into cell-path
         let local = $config | get -o $key
-        let server_env = $local.transport?.env? | default []
+        let local_env = $local.transport?.env? | default []
+        let missing_env = $transport.env? | default []
+          | where name not-in ($local_env | get name)
+        let server_env = $local_env | append $missing_env
         $updated = $updated | upsert $key {
           enabled: ($local.enabled? | default true)
           transport: ($transport | update command $command | upsert env $server_env)
