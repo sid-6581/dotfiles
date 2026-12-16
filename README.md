@@ -52,10 +52,15 @@ Codex and Claude enforce manual invocation. [Antigravity](https://antigravity.go
 can discover skills automatically, so the skill also requires an explicit
 user request before starting any reviewers.
 
-`install-linux` links each skill directory in `agents/skills`
-into `~/.agents/skills`, `~/.claude/skills` and `~/.gemini/config/skills`.
+`install-linux` links each skill directory in `agents/skills` into
+`~/.agents/skills` and `~/.claude/skills`. For Antigravity, it registers
+the absolute path of `agents/skills` in [`~/.gemini/config/skills.json`](https://antigravity.google/docs/customization-discovery/?tab=cli)
+and removes old dotfiles links from `~/.gemini/config/skills/`. T3 Code
+checks those links first, and Antigravity cannot follow them out of its
+isolated profile.
+
 To install just the skills, run these commands in Nushell from the checkout
-you want the links to point to.
+you want to use on each machine.
 
 ```nu
 use nushell/scripts/setup
