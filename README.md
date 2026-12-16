@@ -30,13 +30,26 @@ including project overrides, device access and worktree cleanup, stay local.
 Each changed file gets a `.bak` copy of its previous contents. Reopen T3 Code
 to pick up desktop preferences if it was running during setup.
 
+For each MCP server below, `setup t3` resolves the executable on `PATH`,
+preserves local environment variables and keeps disabled servers disabled.
+It skips missing executables and leaves other servers alone.
+
+## OpenCode Browse
+
+If `browse` is missing from `PATH`, `install-linux` installs [OpenCode Browse](https://github.com/anomalyco/browse)
+with `nu-install paru` using the `opencode-browse-bin` package. `setup t3`
+configures the [Browse MCP server](nushell/scripts/setup/files/t3/browse.json)
+to run `browse mcp --tools plain`.
+
+On each new Vivaldi profile, install the [OpenCode Browse extension](https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg).
+Run `browse pair` and enter the one-time code on the extension's setup page.
+Run `browse status` to check the connection. Pairing stays local to the machine.
+
 ## Wayland computer use
 
 `install-linux` installs [`wayland-mcp`](https://github.com/alex-oleshkevich/wayland-mcp)
 with `nu-install gh` alongside the other GitHub tools. In a native Linux Wayland
-session, `setup t3` uses the executable on `PATH` to configure
-[28 tools](nushell/scripts/setup/files/t3/wayland-mcp.json). It preserves
-other MCP servers, local environment variables and a disabled server setting.
+session, `setup t3` configures [28 tools](nushell/scripts/setup/files/t3/wayland-mcp.json).
 If you installed from a text console, run `setup t3` from your Wayland desktop.
 
 # ChatGPT Community

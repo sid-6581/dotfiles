@@ -9,13 +9,10 @@ export def main [] {
 
   let wsl = $nu.os-info.kernel_version =~ '(?i)microsoft' or ($env.WSL_DISTRO_NAME? | is-not-empty)
   let wayland = $env.XDG_SESSION_TYPE? == "wayland" or ($env.WAYLAND_DISPLAY? | is-not-empty)
-  let transport = if $nu.os-info.name == "linux" and $wayland and not $wsl {
-    let server = open ($defaults_dir | path join wayland-mcp.json)
-    let command = which $server.command | get -o 0.path
-    if $command != null {
-      $server | update command $command
-    }
-  }
+  let servers = [
+    browse
+    (if $nu.os-info.name == "linux" and $wayland and not $wsl { "wayland-mcp" })
+  ] | compact
 
   # Read both files before updating either, so invalid JSON stops the setup.
   let changes = [settings.json client-settings.json] | each {|name|
@@ -24,16 +21,22 @@ export def main [] {
     let config = if $exists { open --raw $path | from json --strict } else { {} }
     let defaults = open ($defaults_dir | path join $name)
     # Replace managed lists (favorites, hidden models and model options) as units.
-    let updated = $config | merge deep --strategy overwrite $defaults
-    let updated = if $name == "settings.json" and $transport != null {
-      # Keep local environment variables and an explicit opt-out.
-      let server = $config.mcpServers?.wayland-mcp?
-      $updated | upsert mcpServers.wayland-mcp {
-        enabled: ($server.enabled? | default true)
-        transport: ($transport | upsert env ($server.transport?.env? | default []))
+    mut updated = $config | merge deep --strategy overwrite $defaults
+    if $name == "settings.json" {
+      for server in $servers {
+        let transport = open ($defaults_dir | path join $"($server).json")
+        let command = which $transport.command | get -o 0.path
+        if $command == null { continue }
+
+        # Keep local environment variables and an explicit opt-out.
+        let key = [mcpServers $server] | into cell-path
+        let local = $config | get -o $key
+        let server_env = $local.transport?.env? | default []
+        $updated = $updated | upsert $key {
+          enabled: ($local.enabled? | default true)
+          transport: ($transport | update command $command | upsert env $server_env)
+        }
       }
-    } else {
-      $updated
     }
 
     if $updated == $config {

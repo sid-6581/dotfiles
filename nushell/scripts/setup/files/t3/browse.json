@@ -1,0 +1,9 @@
+{
+  "type": "stdio",
+  "command": "browse",
+  "args": [
+    "mcp",
+    "--tools",
+    "plain"
+  ]
+}

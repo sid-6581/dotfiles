@@ -107,6 +107,8 @@ nu-install paru [
   ast-grep
   carapace
   neovim-git
+  # The upstream installer may already manage browse in ~/.local/bin.
+  ...(if (which browse | is-empty) { [opencode-browse-bin] } else { [] })
   ttf-google-sans
   ttf-ms-win11-auto
 ]
