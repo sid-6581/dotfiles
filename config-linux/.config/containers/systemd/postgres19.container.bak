@@ -1,7 +1,7 @@
 [Container]
-Image=docker.io/library/postgres:18
+Image=docker.io/library/postgres:19
 Exec=postgres \
-  -c io_workers=8 \
+  -c io_max_workers=8 \
   -c autovacuum_max_workers=8 \
   -c autovacuum_vacuum_insert_scale_factor=0.05 \
   -c autovacuum_vacuum_scale_factor=0.05 \
@@ -30,16 +30,17 @@ Exec=postgres \
   -c work_mem=128MB
 
 AutoUpdate=registry
-PublishPort=5432:5432
-Volume=postgres18:/var/lib/postgresql/18/docker
+PublishPort=127.0.0.1:5432:5432
+PublishPort=[::1]:5432:5432
+Volume=postgres19:/var/lib/postgresql
 Environment=POSTGRES_PASSWORD=postgres
 Environment=POSTGRES_INITDB_ARGS='--encoding=UTF8 --lc-collate=C --lc-ctype=C'
 UIDMap=+999:0:1
-SeccompProfile=unconfined
+ShmSize=2g
 
 [Service]
-ExecStartPre=-podman volume create postgres18
-ExecStartPre=-chattr +C %h/.local/share/containers/storage/volumes/postgres18
+ExecStartPre=-podman volume create --ignore postgres19
+ExecStartPre=-chattr +C %h/.local/share/containers/storage/volumes/postgres19/_data
 Restart=always
 
 [Install]

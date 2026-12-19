@@ -11,6 +11,21 @@ cd ~/.dotfiles
 ./install
 ```
 
+# Local PostgreSQL
+
+The PostgreSQL 19 Quadlet is opt-in. It serves localhost on port 5432
+and stores the cluster in the Podman volume `postgres19`. To enable it
+after installation, make sure port 5432 is free, then run the following.
+
+```sh
+ln -s ~/.dotfiles/config-linux/.config/containers/systemd/postgres19.container.bak ~/.config/containers/systemd/postgres19.container
+systemctl --user daemon-reload
+systemctl --user start postgres19.service
+```
+
+A new volume starts empty. To migrate an older cluster, restore a logical
+backup with PostgreSQL 19 tools before removing the old volume.
+
 # Agent settings
 
 `install-linux` applies the Codex and T3 Code settings. To reapply just those
