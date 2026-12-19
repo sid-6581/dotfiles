@@ -67,10 +67,11 @@ The first pair of reviews is round one. Count rounds across resumptions.
    retry that reviewer once on the same unchanged tree within this round.
    If either review is still missing, stop without editing. Report the
    incomplete round, missing coverage and any findings received.
-2. Merge duplicates under stable finding IDs. Check each claim against the
-   code and requirements. Reproduce disputed behavior where feasible.
-   Accept findings on evidence, even if only one reviewer raised them.
-   Explain why you reject others. Respect any review-only or scope limits.
+2. Merge duplicates under stable finding IDs (e.g., `F1`, `F2`). Check each
+   claim against the code and requirements. Reproduce disputed behavior where
+   feasible. Accept findings on evidence, even if only one reviewer raised
+   them. Explain why you reject others. Respect any review-only or scope
+   limits.
 3. After round one or two, fix the accepted in-scope findings together and
    run relevant tests. **Every change requires another full review by both
    models**, including test-only fixes. Start fresh tasks with the original
