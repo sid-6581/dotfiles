@@ -79,6 +79,7 @@ nu-install pacman [
   nushell
   okular
   openssl
+  paru
   pigz
   pkgconf
   podman
