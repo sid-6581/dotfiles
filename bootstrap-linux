@@ -33,12 +33,6 @@ if ! has gh; then
   fi
 fi
 
-# Must be authenticated with GitHub
-if ! gh auth status 2>&1 | grep -q "Logged in to"; then
-  printf "\033[0;31mNot logged into GitHub CLI, logging in\n"
-  gh auth login
-fi
-
 # Install the latest nushell release from GitHub releases to ~/.local/bin.
 temp_directory=$(mktemp -d)
 trap 'rm -rf -- "$temp_directory"' EXIT

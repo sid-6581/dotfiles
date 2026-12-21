@@ -5,7 +5,8 @@ use utils/get-executables.nu
 use utils/copy-executables.nu
 
 # Downloads a release from GitHub, extracts all binaries, and copies them to
-# the target directory. Uses the gh CLI, which needs to be installed.
+# the target directory. GitHub CLI 2.96.0 or newer can download public
+# releases without signing in.
 #
 # Each repo record should have the following required or optional fields:
 #
@@ -47,38 +48,31 @@ export def main [
       }
     }
 
-    if not (^gh auth status | complete | get stdout | str contains "Logged in to") {
-      log error $"Not logged into GitHub CLI, can't install ($r.repo)"
+    # gh release list requires authentication even for public repositories.
+    let tag = try {
+      match $r.tag? {
+        null | "Latest" => {
+          http get $"https://api.github.com/repos/($r.repo)/releases/latest" | get tag_name
+        }
+        $pinned => $pinned
+      }
+    } catch {|e|
+      log error $"Could not get the latest release for ($r.repo). ($e.msg)"
       continue
-    }
-
-    let tag = $r.tag? | default "Latest"
-
-    let releases = (
-      ^gh release list -R $r.repo
-      | from tsv --noheaders --no-infer
-      | rename title type tag published
-      | find $tag
-    )
-
-    if ($releases | length) != 1 {
-      log error $"No release found with tag ($tag)"
-      return
     }
 
     # If we've already installed a release with this tag, skip the rest.
-    let release = $releases | first
     let history_tag = state history get ["gh" $r.repo "tag"]
-    if $history_tag == $release.tag {
+    if $history_tag == $tag {
       continue
     }
 
-    log info $"Downloading executables from repo ($r.repo) (($release))"
+    log info $"Downloading executables from ($r.repo) at ($tag)"
 
     let temp_directory = mktemp -d
 
     try {
-      ^gh release download $release.tag -R $r.repo -p $r.pattern -D $temp_directory
+      ^gh release download -R $r.repo -p $r.pattern -D $temp_directory -- $tag
 
       let asset_count = ls $temp_directory | length
       if $asset_count != 1 {
@@ -91,7 +85,7 @@ export def main [
       copy-executables $executables $destination
 
       state history upsert ["gh" $r.repo] {
-        tag: $release.tag
+        tag: $tag
         executables: ($executables | each { path basename })
       }
     } catch {|e|
