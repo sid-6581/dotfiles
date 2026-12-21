@@ -1,0 +1,71 @@
+#!/usr/bin/python -I
+"""Use 1Password's Agents vault through the local desktop keyring.
+
+  op-agents vault list
+  op-agents item list --vault Agents
+  op-agents run --env-file=refs.env -- command [args...]
+
+Use op://Agents/item/field references in refs.env. The target program receives
+the resolved values, so only run trusted programs. Never log raw item data.
+"""
+
+import os
+import re
+import resource
+import subprocess
+import sys
+
+
+def prepare_args(args):
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__)
+        sys.exit(0)
+    if args[0] not in ("item", "read", "run", "vault", "whoami", "service-account"):
+        sys.exit("Usage: op-agents {item,read,run,vault,whoami,service-account} ...")
+
+    end = args.index("--") if "--" in args else len(args)
+    if any(arg.split("=", 1)[0] in ("--account", "--session", "--debug", "--config") for arg in args[:end]):
+        sys.exit("op-agents uses only the Agents service account and does not support debug logging.")
+    if args[0] == "run" and args[1:] not in (["--help"], ["-h"]):
+        if end + 1 >= len(args) or any(
+            not option.startswith(("--env-file=", "--environment=")) for option in args[1:end]
+        ):
+            sys.exit("Usage: op-agents run [--env-file=PATH] [--environment=ID] -- command [args...]")
+        # op run inherits its own authentication token into the subprocess.
+        args[end + 1 : end + 1] = ["/usr/bin/env", "-u", "OP_SERVICE_ACCOUNT_TOKEN", "--"]
+    return args
+
+
+def main():
+    args = prepare_args(sys.argv[1:])
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    # A missing keyring entry must never fall back to the user's desktop account.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("OP_")}
+    try:
+        token = subprocess.check_output(
+            [
+                "/usr/bin/secret-tool",
+                "lookup",
+                "application",
+                "op-agents",
+                "vault",
+                "Agents",
+                "type",
+                "1password-service-account",
+            ],
+            stdin=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            env=env | {"SECRET_BACKEND": "service", "SECRET_SERVICE_BUS_NAME": "org.kde.secretservicecompat"},
+            timeout=15,
+        ).rstrip(b"\r\n")
+    except (OSError, subprocess.SubprocessError):
+        sys.exit("Agents credential unavailable. Check the desktop keyring and its op-agents entry.")
+    if not re.fullmatch(rb"ops_[!-~]+", token):
+        sys.exit("Invalid Agents service account credential in the desktop keyring.")
+    env["OP_BIOMETRIC_UNLOCK_ENABLED"] = "false"
+    env["OP_SERVICE_ACCOUNT_TOKEN"] = token.decode("ascii")
+    os.execve("/usr/bin/op", ["op", *args], env)
+
+
+if __name__ == "__main__":
+    main()

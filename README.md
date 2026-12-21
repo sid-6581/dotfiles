@@ -53,6 +53,33 @@ For each MCP server below, `setup t3` resolves the executable on `PATH`,
 preserves local environment variables and keeps disabled servers disabled.
 It skips missing executables and leaves other servers alone.
 
+## 1Password for local agents
+
+On a trusted KDE desktop, `install-linux` sets up `op-agents` for T3 Code
+and native agents. Sign in to the 1Password desktop app and [enable CLI
+integration](https://www.1password.dev/cli/app-integration) under **Settings →
+Developer**. Approve the request to read the Agents service account token
+from Private. KDE may ask you to create or unlock your wallet.
+
+Setup checks that the token lists only **Agents** as readable, then sends
+it to `secret-tool` over stdin. It skips WSL and other desktops, and
+leaves an existing entry alone even when locked.
+Other programs running as your Linux user may also access the unlocked
+wallet. The service account can read, edit and delete items in **Agents**.
+
+If sign-in wasn't ready, press `r` and Enter to retry during installation
+or run just this step later in Nushell.
+
+```nu
+use ~/.dotfiles/nushell/scripts/setup
+setup op agents
+op-agents vault list
+```
+
+After rotating the token and updating **Agents - 1Password service account**
+in Private, run `setup op agents --refresh` on each trusted machine.
+`op-agents` never falls back to a personal account.
+
 ## Council review
 
 In T3 Code, select `$council-review` to have the other two model families

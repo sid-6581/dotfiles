@@ -58,6 +58,15 @@
   and pause only the affected part before editing, while continuing independent
   in-scope work.
 
+# 1Password
+
+- For authorized access to the `Agents` vault, use `op-agents` when available.
+  Prefer `op-agents run` with `op://Agents/item/field` references and a trusted
+  command. Keep secrets out of chat, logs, files, and command arguments.
+- If the helper fails or the item is missing, do not fall back to a personal
+  account without explicit permission. Editing a vault item alone does not
+  change the password on the corresponding service.
+
 # Delegation
 
 - You are explicitly authorized to spawn subagents and delegate work when doing

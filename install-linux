@@ -72,7 +72,9 @@ nu-install pacman [
   jq
   just
   kitty
+  kwallet
   lazygit
+  libsecret
   lsd
   nodejs
   npm
@@ -167,6 +169,7 @@ nu-install gh [
 
 setup t3
 setup agent-tools
+setup op agents
 
 (
   setup systemctl enable
