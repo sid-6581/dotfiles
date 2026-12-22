@@ -84,7 +84,7 @@ in Private, run `setup op agents --refresh` on each trusted machine.
 
 In T3 Code, select `$council-review` to have the other two model families
 review the current work. The [skill](agents/skills/council-review/SKILL.md)
-uses GPT-6.3 Astra (persistent), Claude Opus 5.5 (xhigh) and Gemini 4 Neon
+uses GPT-6.3 Astra (persistent), Claude Opus 5.6 (xhigh) and Gemini 4 Neon
 (xhigh), skipping the current model's family. Both reviewers can inspect
 the full checkout and run tests. The current model evaluates their findings
 and sends fixes back to both reviewers. After three rounds total, it reports

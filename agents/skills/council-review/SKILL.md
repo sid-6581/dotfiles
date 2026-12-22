@@ -20,7 +20,7 @@ Skip your own row and use **both** remaining rows.
 | Family | T3 driver | Model | `target.options` |
 | --- | --- | --- | --- |
 | Codex (GPT) | `codex` | `gpt-6.3-astra` | `{"reasoningEffort":"persistent"}` |
-| Claude | `claudeAgent` | `claude-opus-5-5` | `{"effort":"xhigh"}` |
+| Claude | `claudeAgent` | `claude-opus-5-6` | `{"effort":"xhigh"}` |
 | Gemini | `antigravity` | `gemini-4-neon` | `{"thought_level":"xhigh"}` |
 
 For each target, use the matching driver's `providerInstanceId`, exact
