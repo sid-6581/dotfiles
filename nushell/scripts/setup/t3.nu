@@ -83,10 +83,10 @@ def kde-wayland-transport [transport: record] {
   let systemd_run = which ^systemd-run | get -o 0.path
   if $systemd_run == null { error make { msg: "systemd-run not found" } }
 
-  # sh expands $$ for concurrent scopes. Pass systemd-run as $0 and all other arguments verbatim.
+  # T3's outer systemd-run turns $$$$ into $$, which sh expands to its PID for a unique scope.
   let shell = which ^sh | get 0.path
   let args = [
-    -c $'exec "$0" --unit=app-($app_id)-$$.scope "$@"' $systemd_run
+    -c $'exec "$0" --unit=app-($app_id)-$$$$.scope "$@"' $systemd_run
     --user --scope --quiet --collect --slice-inherit --expand-environment=no
     -- $transport.command
   ]
