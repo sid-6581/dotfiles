@@ -10,3 +10,6 @@ extends = ":workspace"
 
 [permissions.development.network]
 enabled = true
+
+[apps.connector_openai_audiogen]
+enabled = false
