@@ -51,6 +51,8 @@ export def main [] {
     { path: $path, config: $config, updated: $updated, kde_wayland: $kde_wayland }
   }
 
+  write-grok-rule
+
   mut authorize = false
   for file in $files {
     mut updated = $file.updated
@@ -76,6 +78,32 @@ export def main [] {
       log warning $"KDE may prompt for screen capture and input. ($err.msg)"
     }
   }
+}
+
+def write-grok-rule [] {
+  # The installed Nushell module is a symlink into the checkout.
+  const checkout = path self | path expand --strict | path dirname --num-levels 4
+  let source = $checkout | path join agents instructions.md
+
+  # The SDK reads nested rules. The Grok CLI reads only top-level .mdc files
+  # and already gets these instructions through ~/.claude/CLAUDE.md.
+  let cursor = $nu.home-dir | path join .cursor
+  let rules = $cursor | path join rules
+  let t3_rules = $rules | path join t3
+  # The SDK skips home rules whose paths contain symlinks.
+  for dir in [$cursor $rules $t3_rules] {
+    if ($dir | path type) not-in [null dir] {
+      error make { msg: $"Expected a regular directory at ($dir)" }
+    }
+  }
+  let path = $t3_rules | path join instructions.mdc
+  if ($path | path type) not-in [null file] {
+    error make { msg: $"Expected a regular file at ($path)" }
+  }
+
+  let contents = "---\nalwaysApply: true\n---\n" + (open --raw $source)
+  if ($path | path exists) and (open --raw $path) == $contents { return }
+  write-config $path $contents
 }
 
 # Use the same app ID as T3 Code.

@@ -53,6 +53,22 @@ For each MCP server below, `setup t3` resolves the executable on `PATH`,
 preserves local environment variables and keeps disabled servers disabled.
 It skips missing executables and leaves other servers alone.
 
+## Grok Build
+
+`setup t3` enables [Grok Build](https://t3.codes/docs/providers-grok)
+(provider ID `cursor`). Sign in under **Settings → Providers → Grok Build**
+on each machine.
+
+`setup t3` copies [the shared instructions](agents/instructions.md) to
+`~/.cursor/rules/t3/instructions.mdc` with `alwaysApply: true`. The Cursor SDK
+loads this rule in **Full access** threads under your home directory and
+skips symlinks to the dotfiles checkout. Rerun `setup t3` after editing the
+shared instructions.
+
+The standalone `grok` CLI reads only top-level `.mdc` rules. Keeping the T3
+rule in a subfolder lets the CLI load the instructions once through the
+`~/.claude/CLAUDE.md` link created by the installer.
+
 ## 1Password for local agents
 
 On a trusted KDE desktop, `install-linux` sets up `op-agents` for T3 Code

@@ -38,6 +38,10 @@
         "launchArgs": "--chrome"
       }
     },
+    "cursor": {
+      "driver": "cursor",
+      "enabled": true
+    },
     "antigravity": {
       "driver": "antigravity",
       "usageAccess": "allowed",
